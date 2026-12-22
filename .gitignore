@@ -4,3 +4,11 @@ __pycache__/
 *.egg-info/
 build/
 dist/
+/.rule-data/
+
+# 本地报告和审查材料
+/docs/规则设计与实现.md
+/docs/B模块测试报告.md
+/docs/B模块_审查辅助说明.md
+/项目推进手册.md
+/B模块_*审查版.zip

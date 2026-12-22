@@ -1,0 +1,109 @@
+﻿项目代号,上游路径,未收录原因
+rl,yara/backdoor/Linux.Backdoor.AutoColor.yara,非 Windows、证书清单或潜在不受欢迎程序，未入选
+rl,yara/backdoor/Linux.Backdoor.BPFDoor.yara,非 Windows、证书清单或潜在不受欢迎程序，未入选
+rl,yara/backdoor/Linux.Backdoor.ChaosRAT.yara,非 Windows、证书清单或潜在不受欢迎程序，未入选
+rl,yara/backdoor/Linux.Backdoor.GobRAT.yara,非 Windows、证书清单或潜在不受欢迎程序，未入选
+rl,yara/backdoor/Linux.Backdoor.GTPDOOR.yara,非 Windows、证书清单或潜在不受欢迎程序，未入选
+rl,yara/backdoor/Linux.Backdoor.Krasue.yara,非 Windows、证书清单或潜在不受欢迎程序，未入选
+rl,yara/backdoor/Linux.Backdoor.Linodas.yara,非 Windows、证书清单或潜在不受欢迎程序，未入选
+rl,yara/backdoor/Linux.Backdoor.NoodRAT.yara,非 Windows、证书清单或潜在不受欢迎程序，未入选
+rl,yara/backdoor/Linux.Backdoor.PondRAT.yara,非 Windows、证书清单或潜在不受欢迎程序，未入选
+rl,yara/backdoor/Linux.Backdoor.PygmyGoat.yara,非 Windows、证书清单或潜在不受欢迎程序，未入选
+rl,yara/backdoor/Linux.Backdoor.Sshdinjector.yara,非 Windows、证书清单或潜在不受欢迎程序，未入选
+rl,yara/backdoor/Linux.Backdoor.WolfsBane.yara,非 Windows、证书清单或潜在不受欢迎程序，未入选
+rl,yara/backdoor/Linux.Trojan.ChinaZ.yara,非 Windows、证书清单或潜在不受欢迎程序，未入选
+rl,yara/certificate/blocklist.yara,非 Windows、证书清单或潜在不受欢迎程序，未入选
+rl,yara/pua/Win32.PUA.Domaiq.yara,非 Windows、证书清单或潜在不受欢迎程序，未入选
+rl,yara/ransomware/Linux.Ransomware.GwisinLocker.yara,非 Windows、证书清单或潜在不受欢迎程序，未入选
+rl,yara/ransomware/Linux.Ransomware.Helldown.yara,非 Windows、证书清单或潜在不受欢迎程序，未入选
+rl,yara/ransomware/Linux.Ransomware.KillDisk.yara,非 Windows、证书清单或潜在不受欢迎程序，未入选
+rl,yara/ransomware/Linux.Ransomware.LuckyJoe.yara,非 Windows、证书清单或潜在不受欢迎程序，未入选
+rl,yara/ransomware/Linux.Ransomware.RedAlert.yara,非 Windows、证书清单或潜在不受欢迎程序，未入选
+rl,yara/rootkit/Linux.Rootkit.Pumakit.yara,非 Windows、证书清单或潜在不受欢迎程序，未入选
+rl,yara/trojan/Linux.Trojan.AcidRain.yara,非 Windows、证书清单或潜在不受欢迎程序，未入选
+rl,yara/trojan/Linux.Trojan.BiBiWiper.yara,非 Windows、证书清单或潜在不受欢迎程序，未入选
+rl,yara/virus/Linux.Virus.Vit.yara,非 Windows、证书清单或潜在不受欢迎程序，未入选
+bart,rules/APT/Autumn_Backdoor_Loader.yar,未入选组合特征白名单，含单线索、证书、壳或待复核家族
+bart,rules/APT/Cotx_RAT.yar,未入选组合特征白名单，含单线索、证书、壳或待复核家族
+bart,rules/APT/NikiCert.yar,未入选组合特征白名单，含单线索、证书、壳或待复核家族
+bart,rules/APT/Protopterus.yar,未入选组合特征白名单，含单线索、证书、壳或待复核家族
+bart,rules/APT/StormDNS.yar,未入选组合特征白名单，含单线索、证书、壳或待复核家族
+bart,rules/crimeware/Andromeda.yar,未入选组合特征白名单，含单线索、证书、壳或待复核家族
+bart,rules/crimeware/ArechClient_Campaign_July2021.yar,未入选组合特征白名单，含单线索、证书、壳或待复核家族
+bart,rules/crimeware/CrunchyRoll.yar,未入选组合特征白名单，含单线索、证书、壳或待复核家族
+bart,rules/crimeware/Monero_Compromise.yar,未入选组合特征白名单，含单线索、证书、壳或待复核家族
+bart,rules/crimeware/PureZip.yar,未入选组合特征白名单，含单线索、证书、壳或待复核家族
+bart,rules/crimeware/RedLine_Campaign_June2021.yar,未入选组合特征白名单，含单线索、证书、壳或待复核家族
+bart,rules/crimeware/ShinnyShield.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/crimeware/Unk_DesktopLoader.yar,未入选组合特征白名单，含单线索、证书、壳或待复核家族
+bart,rules/generic/AutoIT.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/generic/Costura_Protobuf.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/generic/DotNet_Reactor.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/generic/EnigmaStub.yar,未入选组合特征白名单，含单线索、证书、壳或待复核家族
+bart,rules/generic/GrimResource.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/generic/Hidden.yar,未入选组合特征白名单，含单线索、证书、壳或待复核家族
+bart,rules/generic/IEuser_author_doc.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/generic/ISO_exec.yar,未入选组合特征白名单，含单线索、证书、壳或待复核家族
+bart,rules/generic/LNK_Ruleset.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/generic/MalScript_Tricks.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/generic/MiniTor.yar,未入选组合特征白名单，含单线索、证书、壳或待复核家族
+bart,rules/generic/OLEfile_in_CAD_FAS_LSP.yar,未入选组合特征白名单，含单线索、证书、壳或待复核家族
+bart,rules/generic/OneNote_BuildPath.yar,未入选组合特征白名单，含单线索、证书、壳或待复核家族
+bart,rules/generic/PyInstaller.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/generic/Rclone.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/generic/Specialist_Repack_Doc.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/generic/VMProtectStub.yar,未入选组合特征白名单，含单线索、证书、壳或待复核家族
+bart,rules/generic/Webshell_in_image.yar,未入选组合特征白名单，含单线索、证书、壳或待复核家族
+bart,rules/generic/WinRAR_ADS_Traversal.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/hacktools/Adaptix_Beacon.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/hacktools/Adfind.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/hacktools/CreateMiniDump.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/hacktools/DefenderControl.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/hacktools/Extract_MachineKey_SharePoint.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/hacktools/GhostShell_SharePoint.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/hacktools/Gmer.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/hacktools/Gmer_Driver.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/hacktools/HiddenVNC.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/hacktools/IIS_Backdoor.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/hacktools/IISRaid.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/hacktools/Impacket.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/hacktools/KPortScan.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/hacktools/LaZagne.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/hacktools/Mythic.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/hacktools/NLBrute.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/hacktools/Orca.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/hacktools/PowerTool.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/hacktools/RDPWrap.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/hacktools/Responder.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/hacktools/SharpAdidnsdump.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/hacktools/SharpHostInfo.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/hacktools/Windows_Credentials_Editor.yar,信息识别、双用途工具或缺少 MALWARE 分类
+bart,rules/ransomware/CryLock.yar,未入选组合特征白名单，含单线索、证书、壳或待复核家族
+bart,rules/ransomware/Darkside.yar,未入选组合特征白名单，含单线索、证书、壳或待复核家族
+bart,rules/ransomware/DearCry.yar,未入选组合特征白名单，含单线索、证书、壳或待复核家族
+bart,rules/ransomware/RagnarLocker.yar,未入选组合特征白名单，含单线索、证书、壳或待复核家族
+bart,rules/ransomware/REvil_Cert.yar,未入选组合特征白名单，含单线索、证书、壳或待复核家族
+bart,rules/ransomware/REvil_Dropper.yar,未入选组合特征白名单，含单线索、证书、壳或待复核家族
+bart,rules/ransomware/Satan_Mutexes.yar,未入选组合特征白名单，含单线索、证书、壳或待复核家族
+bart,rules/ransomware/Warlock.yar,未入选组合特征白名单，含单线索、证书、壳或待复核家族
+bart,rules/ransomware/WhiteBlack.yar,未入选组合特征白名单，含单线索、证书、壳或待复核家族
+bart,rules/ransomware/XiaoBa.yar,未入选组合特征白名单，含单线索、证书、壳或待复核家族
+bart,rules/ransomware/Fusion.yar,含个人目录样式的路径，未收录
+sigma,rules/windows/builtin/security/win_security_meterpreter_or_cobaltstrike_getsystem_service_install.yml,含个人目录样式的路径，未收录
+sigma,rules/windows/builtin/system/service_control_manager/win_system_meterpreter_or_cobaltstrike_getsystem_service_installation.yml,含个人目录样式的路径，未收录
+sigma,rules/windows/process_creation/proc_creation_win_curl_susp_download.yml,含个人目录样式的路径，未收录
+sigma,rules/windows/process_creation/proc_creation_win_hktl_meterpreter_getsystem.yml,含个人目录样式的路径，未收录
+sigma,rules/windows/process_creation/proc_creation_win_powershell_download_cradle_obfuscated.yml,含个人目录样式的路径，未收录
+bart,rules/APT/Confucius_B.yar,包含邮箱、个人目录或敏感字段
+bart,rules/APT/NikiGo.yar,包含邮箱、个人目录或敏感字段
+bart,rules/crimeware/BazarLoader.yar,包含邮箱、个人目录或敏感字段
+elastic,yara/rules/Windows_Infostealer_NovaBlight.yar,包含邮箱、个人目录或敏感字段
+elastic,yara/rules/Windows_Infostealer_Strela.yar,非纯文件检测或需复核扫描上下文
+elastic,yara/rules/Windows_Trojan_Cryptbot.yar,包含邮箱、个人目录或敏感字段
+elastic,yara/rules/Windows_Trojan_JesterStealer.yar,包含邮箱、个人目录或敏感字段
+sb,yara/general_cloaking.yar,依赖外部变量 filepath，A 未注入
+sb,yara/crime_cobalt_gang_pdf.yar,模板元数据不能单独判定恶意
+sb,yara/gen_powershell_obfuscation.yar,包含通用混淆识别，与正常管理脚本有交集
+yr,maldocs/Maldoc_PDF.yar,含宽泛元数据条件，正则表达式产生性能警告
+yr,maldocs/Maldoc_PowerPointMouse.yar,同文件内存在单标记判断，联动启用风险高
+yr,maldocs/Maldoc_APT19_CVE-2017-0199.yar,规则含潜在慢匹配，严格编译有警告

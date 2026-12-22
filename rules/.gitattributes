@@ -1,0 +1,6 @@
+* -text -diff
+*.csv text eol=lf diff
+*.yar diff
+*.yara diff
+*.yml diff
+*.txt diff
