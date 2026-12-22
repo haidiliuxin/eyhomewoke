@@ -73,6 +73,7 @@ class Scanner:
                    sha256=None, status="error", verdict=None, rule_ids=[], error_code=None)
         try:
             if error:
+                row["entry_kind"] = "directory"
                 raise error
             data = self._read(path, start)
             if data is None:

@@ -12,5 +12,5 @@ dependencies = ["yara-python==4.5.4"]
 eyscan = "main:main"
 
 [tool.setuptools]
-packages = ["engine"]
+packages = ["engine", "database", "evaluation", "reporting"]
 py-modules = ["main"]
