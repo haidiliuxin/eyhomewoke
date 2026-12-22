@@ -22,4 +22,8 @@ C 每批新建 job，在工作线程调用 run，进度回调接收已处理数�
 
 D 的 save_row 接受字典：run_id、sample_id、name、sha256、status、verdict、rule_ids、error_code、elapsed_ms。ID 是批次和记录的 UUID，跨批次关联使用 SHA-256。仅 ok 有 hit/no_hit 判定，error、timeout、cancelled 不计入分类。目录访问错误也会产生错误记录，统计时需区分。摘要含 run_id、processed、cancelled。
 
-当前只交付 A 的引擎和命令行入口，尚未接入团队 GUI、数据库和正式规则包。单元检查使用临时无害文本，超时为模拟异常，不代表正式检出效果。
+## D 模块：数据库、统计和导出
+
+运行 `python demo_d.py` 可在 `reports/` 下生成独立的演示数据库、标签、CSV 和 SVG。演示仅使用合成记录。执行 `python -m unittest -v` 可验证 A 和 D 的接口，联调使用临时无害文本。
+
+原命令行仍输出 JSON。A 和 C 可用 `database.run_and_store` 接入存储。详见 [D 模块接入与字段说明](database/README.md)。团队 GUI、正式规则包和统一样本测试仍待整合。
