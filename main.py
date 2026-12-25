@@ -24,9 +24,13 @@ def main():
     parser.add_argument("target")
     parser.add_argument("--rules", required=True)
     parser.add_argument("--timeout", type=int, default=30)
+    parser.add_argument("--model", help="Optional PE-v1 JSON")
     args = parser.parse_args()
     try:
         scanner = Scanner(load_rules(args.rules), args.timeout)
+        if args.model:
+            from engine.pe_model import Model
+            scanner.model = Model(args.model)
     except (ValueError, OSError, yara.Error) as exc:
         parser.error(str(exc))
     summary = scanner.run(args.target, lambda row: print(json.dumps(row), flush=True))

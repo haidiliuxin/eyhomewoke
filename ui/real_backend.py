@@ -18,6 +18,7 @@
 from __future__ import annotations
 
 import json
+import os
 import threading
 from collections.abc import Mapping, Sequence
 from pathlib import Path
@@ -500,6 +501,9 @@ class EngineScanService:
             raise ValueError("规则包编译结果为空")
         rules_version = str(getattr(info, "version", "") or expected or "")
         scanner = self._get_scanner_cls()(pack.rules)
+        if os.getenv("EY_PE_MODEL"):
+            from engine.pe_model import Model
+            scanner.model = Model(os.environ["EY_PE_MODEL"])
         run_id = str(getattr(scanner, "run_id"))
         rule_sources = _rule_sources_from_manifest(pack)
 
@@ -574,7 +578,7 @@ class EngineScanService:
                     db,
                     scanner,
                     target,
-                    code_version=self.code_version,
+                    code_version=self.code_version + ("+" + scanner.model.id if getattr(scanner, "model", None) else ""),
                     rules_version=rules_version,
                     rule_sources=rule_sources,
                     on_result=on_result,

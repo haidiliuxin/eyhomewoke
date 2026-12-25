@@ -1,0 +1,74 @@
+{
+  "note": "Source proxy only. Not family-disjoint or independently labelled.",
+  "inventory": {
+    "pe": 766,
+    "pdf": 654,
+    "script_candidate": 715,
+    "zip_container": 10,
+    "text": 23,
+    "invalid_pe": 9,
+    "binary": 32,
+    "elf": 10,
+    "gzip": 1,
+    "ole": 11,
+    "rtf": 1
+  },
+  "excluded_duplicates": {
+    "script_candidate": 3,
+    "pe": 1
+  },
+  "pe": {
+    "dim": 294,
+    "train": [
+      499,
+      467
+    ],
+    "validation": {
+      "tp": 179,
+      "fn": 15,
+      "fp": 2,
+      "tn": 179,
+      "accuracy": 0.9546666666666667,
+      "recall": 0.9226804123711341,
+      "fpr": 0.011049723756906077,
+      "balanced_accuracy": 0.955815344307114
+    },
+    "holdout": {
+      "tp": 86,
+      "fn": 19,
+      "fp": 7,
+      "tn": 185,
+      "accuracy": 0.9124579124579124,
+      "recall": 0.819047619047619,
+      "fpr": 0.036458333333333336,
+      "balanced_accuracy": 0.8912946428571429
+    }
+  },
+  "script": {
+    "dim": 137,
+    "train": [
+      355,
+      230
+    ],
+    "validation": {
+      "tp": 168,
+      "fn": 21,
+      "fp": 2,
+      "tn": 196,
+      "accuracy": 0.9405684754521964,
+      "recall": 0.8888888888888888,
+      "fpr": 0.010101010101010102,
+      "balanced_accuracy": 0.9393939393939394
+    },
+    "holdout": {
+      "tp": 276,
+      "fn": 19,
+      "fp": 0,
+      "tn": 45,
+      "accuracy": 0.9441176470588235,
+      "recall": 0.9355932203389831,
+      "fpr": 0.0,
+      "balanced_accuracy": 0.9677966101694915
+    }
+  }
+}

@@ -42,6 +42,7 @@ class Scanner:
         if timeout < 1 or max_bytes < 1:
             raise ValueError("超时和大小限制必须为正")
         self.rules = rules
+        self.model = None
         self.timeout = int(timeout)
         self.max_bytes = max_bytes
         self.stop = Event()
@@ -84,12 +85,21 @@ class Scanner:
                 if remaining <= 0:
                     raise TimeoutError
                 matches = self.rules.match(data=data, timeout=max(1, int(remaining)))
+                score = self.model.score(data) if self.model else None
                 if self.stop.is_set():
                     row.update(status="cancelled")
                 elif time.monotonic() - start > self.timeout:
                     raise TimeoutError
                 else:
                     ids = sorted(f"{m.namespace}:{m.rule}" for m in matches)
+                    if score is not None:
+                        row["ml_score"] = score
+                        if data.startswith(b"MZ"):
+                            row["pe_score"] = score
+                        threshold = self.model.pdf_threshold if data.startswith(b"%PDF-") else 0.5
+                        row["ml_threshold"] = threshold
+                        if score >= threshold:
+                            ids.append(self.model.id)
                     row.update(status="ok", verdict="hit" if ids else "no_hit", rule_ids=ids)
         except (TimeoutError, yara.TimeoutError):
             row.update(status="timeout", error_code="timeout")

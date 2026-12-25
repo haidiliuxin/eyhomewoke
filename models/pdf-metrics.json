@@ -1,0 +1,46 @@
+{
+  "note": "Source labels only. NOT verified malware accuracy.",
+  "width": 58,
+  "sources": {
+    "Malware2023:": 205,
+    "Malware2024:": 172,
+    "pdfreader:0.4.0": 10,
+    "pyhanko:0.38.2": 133,
+    "pymupdf:2.3": 189,
+    "Malware2025_1:": 135,
+    "pypdf:7.4.2": 71,
+    "pypdfium2:5.16.0": 15,
+    "Malware2025_2:": 142,
+    "pdf2docx:0.5.13": 31,
+    "pdfannots:0.6": 11,
+    "pikepdf:10.19.0": 61
+  },
+  "excluded": 8,
+  "model": "ml:hybrid_v2_c9a1bf6490baec52",
+  "train": [
+    332,
+    377
+  ],
+  "leaf": 2,
+  "threshold": 0.5,
+  "validation": {
+    "tp": 134,
+    "tn": 86,
+    "fn": 1,
+    "fp": 0,
+    "accuracy": 0.995475113122172,
+    "recall": 0.9925925925925926,
+    "fpr": 0.0,
+    "balanced_accuracy": 0.9962962962962962
+  },
+  "holdout": {
+    "tp": 140,
+    "tn": 102,
+    "fn": 2,
+    "fp": 1,
+    "accuracy": 0.9877551020408163,
+    "recall": 0.9859154929577465,
+    "fpr": 0.009708737864077669,
+    "balanced_accuracy": 0.9881033775468344
+  }
+}

@@ -214,7 +214,7 @@ class Distribution(Isolated):
 
     def test_profiles_and_reproducibility(self):
         versions = set()
-        for profile, count in [("public_only", 471), ("public_and_custom", 490), ("custom_only", 19)]:
+        for profile, count in [("public_only", 547), ("public_and_custom", 566), ("custom_only", 19)]:
             info = self.s.build_rule_pack(profile)
             versions.add(info.version)
             doc = manifest(info)

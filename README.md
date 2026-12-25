@@ -32,10 +32,10 @@ $python = ".\.venv\Scripts\python.exe"
 
 | 发布配置 | 包含的规则 | 默认启用数 |
 |---|---|---:|
-| `public_only` | 公开 YARA | 471 |
+| `public_only` | 公开 YARA | 547 |
 | `custom_only` | 课程 YARA | 19 |
-| `public_and_custom` | 公开和课程 YARA | 490 |
-| `with_imports` | 公开、课程和已启用的本地导入 YARA | 490 |
+| `public_and_custom` | 公开和课程 YARA | 566 |
+| `with_imports` | 公开、课程和已启用的本地导入 YARA | 566 |
 
 ## 使用已验证的规则包
 
@@ -97,3 +97,32 @@ python main.py ./input --rules ./enabled_rules --timeout 30
 - **B** 提供规则配置、稳定 ID 和版本清单。文件排序会影响 `rN` 命名空间，跨批次比较时按对应清单映射。
 - **C** 在工作线程调用 `job.run(target, on_result, on_progress)`。进度回调接收已处理数和文件名，通过信号更新界面。`job.cancel()` 协作式停止，无法立即打断阻塞读写或正在进行的匹配。超时是单文件软限制。
 - **D** 按 `run_id` 保存版本和清单。逐文件结果含 `sample_id`、`name`、`sha256`、`status`、`verdict`、`rule_ids`、`error_code`、`elapsed_ms`，增强后还含 `package_version` 和 `rule_hits`。仅 `ok` 记录有 `hit` 或 `no_hit` 判定，其他状态单列。目录访问错误也会产生记录。批次摘要含 `run_id`、`processed`、`cancelled`。回调异常向上抛出，调用方需处理存储故障。
+
+## 未知 PE 样本评估（可选，尚未提供训练权重）
+
+仅在隔离实验环境使用经授权、已独立标注的样本。Python 3.11 安装 requirements.txt 和 scikit-learn==1.9.1。准备 UTF-8 manifest.csv，列为 path,label,split,group。路径相对清单，1=恶意、0=正常；group 为恶意家族或正常产品系列，不可逐文件随机命名。不同来源的同家族需统一组名。两类都要有 train 和 test。示例仅说明格式：
+
+~~~csv
+path,label,split,group
+dev/a.exe,1,train,familyA
+dev/b.dll,0,train,productB
+holdout/c.exe,1,test,familyC
+holdout/d.dll,0,test,productD
+~~~
+
+排除参与自编规则设计或公开规则已知命中的开发样本，避免教材数据泄漏。按时间和家族划分，测试集建议至少各 1000 个独立样本；确认训练与测试均有多种来源，不要让正常文件全部来自系统目录。先冻结模型设置，封存的 test 仅做一次最终评估。调整后需换新测试集。
+~~~powershell
+python -m rule_manager public_and_custom
+python train_pe.py manifest.csv model.json
+$env:EY_PE_MODEL=(Resolve-Path model.json).Path
+python main.py
+~~~
+命令行模式显式传 --model model.json。仅加载自己训练的可信模型。无模型仍为原规则引擎。仅支持 PE；不支持的输入回退到规则扫描。分数是树模型投票均值，不是已校准概率。训练脚本输出规则、模型、二者并集指标；建议同时检查平衡准确率、恶意召回及误报率。模型命中 ID 以 ml: 开头，不属于 YARA 规则，按来源评估以训练脚本输出为准。
+
+## Elastic 增量规则
+
+来源：Elastic protections-artifacts，固定版本 d9ef7f6763e0ce52015f7b8ec398fd4e31697000。40 个原始文件共 76 条，来源和摘要见 rules/metadata/public.csv，许可见 rules/licenses/elastic.txt。已有安装须执行 python -m rule_manager public_and_custom 重新发布并重启。实验规则 experimental/ransom_context.yar 仅单独验证，不进入默认判定。它组合 PE 头、勒索文本、付款和密码 API 字符串，不能证明实际行为。
+
+## 可选三模型试验版
+在项目根目录用 PowerShell 设置 $env:EY_PE_MODEL=(Resolve-Path models/hybrid-pdf-pilot.json).Path 后运行 python main.py。CLI 使用 --model models/hybrid-pdf-pilot.json。已有安装先执行 python -m rule_manager public_and_custom。默认不启用模型。
+models/ 内为 PE、候选脚本与 PDF 三模型权重及来源分类指标，非独立恶意标签准确率。额外无害 PDF 中误报 4/24；禁止依此自动删除文件。安装 reportlab 后运行 python pdf_sanity.py 可生成 pdf-check.json。训练使用 scikit-learn 1.9.1，原始样本和训练特征未上传。
