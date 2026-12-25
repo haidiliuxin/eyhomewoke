@@ -1,3 +1,18 @@
+# 恶意代码检测系统 · main 集成版
+
+Windows / Python 3.11，使用可写的源码目录启动桌面版：
+
+~~~powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe main.py
+~~~
+
+首次启动自动构建 public_and_custom 规则包，可能需要等待数秒。规则状态保存在 .rule-data/，历史在 history.sqlite。每次选择一个文件或一个目录，建议先扫描单独的无害文本，然后从历史页面查看结果并导出。不要将数据库或导出目录放入待扫描目录。未命中不等于安全。
+
+main.py 不带参数启动真实桌面版；ui_demo.py 是模拟演示。带目标和 --rules 的命令行仅执行 A 的独立扫描，不写历史。pyproject 的安装包仅用于独立 CLI，桌面版请按上述源码方式运行。
+
+开发检查：同一环境安装 requirements-dev.txt 后执行 python -m pytest。各分支说明为历史参考：[C](integration/C.md)、[D](integration/D.md)。以下为规则与引擎说明。
 # 恶意代码静态检测系统
 
 当前仓库包含 A 的文件扫描引擎和 B 的规则管理模块。支持单文件扫描、目录递归扫描、规则导入与启停、按版本发布和完整性校验。扫描只读取文件，不执行程序、不解压归档。Sigma 用于查询和展示日志规则，暂不参与文件扫描。桌面界面和数据库待接入。

@@ -8,6 +8,18 @@ from engine import Scanner, load_rules
 
 
 def main():
+    if len(sys.argv) == 1 or sys.argv[1:] == ["--gui"]:
+        from pathlib import Path
+        from ui.app import run_ui
+        from ui.real_backend import build_real_services
+
+        root = Path(__file__).resolve().parent
+        services = build_real_services(root / "history.sqlite", code_version="0.2.0")
+        rules = services[1]
+        if not (root / ".rule-data" / "state.json").exists():
+            rules.build_rule_pack("public_and_custom")
+        return run_ui(*services)
+
     parser = argparse.ArgumentParser(description="静态扫描文件或目录")
     parser.add_argument("target")
     parser.add_argument("--rules", required=True)
@@ -22,4 +34,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

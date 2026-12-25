@@ -16,3 +16,7 @@ dist/
 *.db
 *.db-*
 /reports/
+.tmp/
+.test_tmp/
+*.pyc
+.pytest_cache/
