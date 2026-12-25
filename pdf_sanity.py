@@ -1,8 +1,8 @@
-import io,json
+import io,json,sys
 from reportlab.pdfgen.canvas import Canvas
 from engine.pe_model import Model
 
-model=Model('models/hybrid-pdf-pilot.json')
+model=Model(sys.argv[1] if len(sys.argv)>1 else 'models/hybrid-pdf-pilot.json')
 rows=[]
 for pages in [1,2,5,10]:
     for links in [0,1,4]:

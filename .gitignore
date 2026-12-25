@@ -20,3 +20,4 @@ dist/
 .test_tmp/
 *.pyc
 .pytest_cache/
+/pdf-check.json

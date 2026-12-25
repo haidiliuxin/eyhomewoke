@@ -126,3 +126,5 @@ python main.py
 ## 可选三模型试验版
 在项目根目录用 PowerShell 设置 $env:EY_PE_MODEL=(Resolve-Path models/hybrid-pdf-pilot.json).Path 后运行 python main.py。CLI 使用 --model models/hybrid-pdf-pilot.json。已有安装先执行 python -m rule_manager public_and_custom。默认不启用模型。
 models/ 内为 PE、候选脚本与 PDF 三模型权重及来源分类指标，非独立恶意标签准确率。额外无害 PDF 中误报 4/24；禁止依此自动删除文件。安装 reportlab 后运行 python pdf_sanity.py 可生成 pdf-check.json。训练使用 scikit-learn 1.9.1，原始样本和训练特征未上传。
+
+PDF 增强：仅训练集加入 50 份 ReportLab 链接文档。复用既有留出集仅作回归比较，不代表新的独立评测。安装 reportlab、pymupdf 后执行 python pdf_sanity.py 以及 python pdf_controls.py models/hybrid-pdf-pilot.json，分别检查 24 份原对照与 40 份另一生成器对照。后者不参与训练。模型仍需手动启用。

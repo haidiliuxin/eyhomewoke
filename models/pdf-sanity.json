@@ -3,91 +3,91 @@
     "pages": 1,
     "links": 0,
     "compression": 0,
-    "score": 0.00025915903413821793,
+    "score": 0.0,
     "hit": false
   },
   {
     "pages": 1,
     "links": 0,
     "compression": 1,
-    "score": 0.00025915903413821793,
+    "score": 0.0,
     "hit": false
   },
   {
     "pages": 1,
     "links": 1,
     "compression": 0,
-    "score": 0.12683872707482471,
+    "score": 0.0017284177364424577,
     "hit": false
   },
   {
     "pages": 1,
     "links": 1,
     "compression": 1,
-    "score": 0.1370395788243643,
+    "score": 0.0017284177364424577,
     "hit": false
   },
   {
     "pages": 1,
     "links": 4,
     "compression": 0,
-    "score": 0.17808803696525644,
+    "score": 0.0017284177364424577,
     "hit": false
   },
   {
     "pages": 1,
     "links": 4,
     "compression": 1,
-    "score": 0.17759218012463585,
+    "score": 0.0017284177364424577,
     "hit": false
   },
   {
     "pages": 2,
     "links": 0,
     "compression": 0,
-    "score": 0.0005341330313014827,
+    "score": 0.00020824610983183296,
     "hit": false
   },
   {
     "pages": 2,
     "links": 0,
     "compression": 1,
-    "score": 0.0005341330313014827,
+    "score": 0.00020824610983183296,
     "hit": false
   },
   {
     "pages": 2,
     "links": 1,
     "compression": 0,
-    "score": 0.1696184968983657,
+    "score": 0.0019366638462742906,
     "hit": false
   },
   {
     "pages": 2,
     "links": 1,
     "compression": 1,
-    "score": 0.1810893184780554,
+    "score": 0.019559758011974227,
     "hit": false
   },
   {
     "pages": 2,
     "links": 4,
     "compression": 0,
-    "score": 0.3480061709881606,
+    "score": 0.009252666638864693,
     "hit": false
   },
   {
     "pages": 2,
     "links": 4,
     "compression": 1,
-    "score": 0.37667434216741785,
+    "score": 0.024105631907540975,
     "hit": false
   },
   {
     "pages": 5,
     "links": 0,
     "compression": 0,
-    "score": 0.0005341330313014827,
+    "score": 0.00020824610983183296,
     "hit": false
   },
   {
@@ -101,70 +101,70 @@
     "pages": 5,
     "links": 1,
     "compression": 0,
-    "score": 0.27081997522102313,
+    "score": 0.014339925336538283,
     "hit": false
   },
   {
     "pages": 5,
     "links": 1,
     "compression": 1,
-    "score": 0.2961703766552573,
+    "score": 0.023716330353930493,
     "hit": false
   },
   {
     "pages": 5,
     "links": 4,
     "compression": 0,
-    "score": 0.5932897072738466,
-    "hit": true
+    "score": 0.028005414716843015,
+    "hit": false
   },
   {
     "pages": 5,
     "links": 4,
     "compression": 1,
-    "score": 0.6917911372097044,
-    "hit": true
+    "score": 0.05984450057618163,
+    "hit": false
   },
   {
     "pages": 10,
     "links": 0,
     "compression": 0,
-    "score": 0.0005341330313014827,
+    "score": 0.0019899793149580807,
     "hit": false
   },
   {
     "pages": 10,
     "links": 0,
     "compression": 1,
-    "score": 0.0,
+    "score": 0.001316442434936039,
     "hit": false
   },
   {
     "pages": 10,
     "links": 1,
     "compression": 0,
-    "score": 0.4000948877027,
+    "score": 0.004686296253216722,
     "hit": false
   },
   {
     "pages": 10,
     "links": 1,
     "compression": 1,
-    "score": 0.377553581607252,
+    "score": 0.01564712667227688,
     "hit": false
   },
   {
     "pages": 10,
     "links": 4,
     "compression": 0,
-    "score": 0.549906811992368,
-    "hit": true
+    "score": 0.007261667009005432,
+    "hit": false
   },
   {
     "pages": 10,
     "links": 4,
     "compression": 1,
-    "score": 0.5627441251957489,
-    "hit": true
+    "score": 0.01161979128482157,
+    "hit": false
   }
 ]

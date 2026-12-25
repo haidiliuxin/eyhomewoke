@@ -59,6 +59,14 @@ def dataset(folder):
 def train(folder):
     groups,sources,excluded = dataset(folder)
     x,y = groups["train"]
+    from pdf_controls import training_controls
+    from engine.pdf_features import features
+    controls = np.array([features(b) for b in training_controls()])
+    known = {tuple(v) for matrix,_ in groups.values() for v in matrix}
+    extra = np.asarray(sorted({tuple(v) for v in controls} - known))
+    if len(extra):
+        x = np.vstack((x, extra))
+        y = np.concatenate((y, np.zeros(len(extra), dtype=int)))
     trials = []
     for leaf in (2,5,10):
         clf = ExtraTreesClassifier(n_estimators=128, max_depth=16,
@@ -79,7 +87,7 @@ def train(folder):
     path.write_text(json.dumps(base,separators=(",",":")))
     model = Model(path)
     report = dict(note="Source labels only. NOT verified malware accuracy.",
-                  width=WIDTH, sources=sources, excluded=excluded, model=model.id,
+                  width=WIDTH, synthetic_train=len(extra), sources=sources, excluded=excluded, model=model.id,
                   train=np.bincount(y).tolist(), leaf=leaf, threshold=threshold)
     for split in ("validation","holdout"):
         x,y = groups[split]
