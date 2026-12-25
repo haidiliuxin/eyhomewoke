@@ -2,6 +2,7 @@
 import hashlib
 import json
 import math
+from array import array
 from collections import Counter
 from pathlib import Path
 
@@ -64,7 +65,7 @@ class Model:
                 if not 0 < self.pdf_threshold < 1:
                     raise ValueError("Invalid PDF threshold")
                 self.pdf = Forest(doc["pdf"], WIDTH)
-            self.pe = Forest(doc["pe"], 270+len(APIS))
+            self.pe = Forest(doc["pe"], 270+len(APIS), doc.get("pe_float32", False))
             from .content import TOKENS
             self.script = Forest(doc["script"], 101+len(TOKENS))
         elif self.schema == "PE-v1":
@@ -90,7 +91,8 @@ class Model:
 
 
 class Forest:
-    def __init__(self, trees, width):
+    def __init__(self, trees, width, float32=False):
+        self.float32 = float32
         self.trees = trees
         if not 1 <= len(self.trees) <= 256:
             raise ValueError("Unsupported forest")
@@ -103,6 +105,9 @@ class Forest:
                     raise ValueError("Invalid tree node")
 
     def predict(self, x):
+        # sklearn tree traversal compares float32 inputs against double cutoffs.
+        if self.float32:
+            x = array("f", x)
         total = 0
         for tree in self.trees:
             i = 0

@@ -1,0 +1,104 @@
+{
+  "note": "Source proxy; not family-disjoint. Git is training; Office validation. Fresh controls: Windows Kits, Adobe, PowerShell.",
+  "train": [
+    1337,
+    949
+  ],
+  "threshold": 0.5,
+  "classifier": "RandomForestClassifier",
+  "leaf": 3,
+  "baseline": {
+    "id": "ml:hybrid_v2_a16efd500feb8737",
+    "validation": {
+      "tp": 351,
+      "fn": 41,
+      "fp": 26,
+      "tn": 609,
+      "recall": 0.8954081632653061,
+      "fpr": 0.04094488188976378,
+      "accuracy": 0.934761441090555,
+      "balanced": 0.9272316406877712
+    },
+    "original": {
+      "tp": 188,
+      "fn": 45,
+      "fp": 7,
+      "tn": 185,
+      "recall": 0.8068669527896996,
+      "fpr": 0.036458333333333336,
+      "accuracy": 0.8776470588235294,
+      "balanced": 0.8852043097281831
+    },
+    "fresh": {
+      "tp": 173,
+      "fn": 46,
+      "fp": 37,
+      "tn": 253,
+      "recall": 0.7899543378995434,
+      "fpr": 0.12758620689655173,
+      "accuracy": 0.8369351669941061,
+      "balanced": 0.8311840655014958
+    },
+    "control_hits": {
+      "Windows Kits": [
+        21,
+        140
+      ],
+      "Adobe": [
+        2,
+        10
+      ],
+      "PowerShell": [
+        14,
+        140
+      ]
+    }
+  },
+  "candidate": {
+    "id": "ml:hybrid_v2_9f42afb6fe8a5a17",
+    "validation": {
+      "tp": 351,
+      "fn": 41,
+      "fp": 7,
+      "tn": 628,
+      "recall": 0.8954081632653061,
+      "fpr": 0.011023622047244094,
+      "accuracy": 0.9532619279454723,
+      "balanced": 0.9421922706090311
+    },
+    "original": {
+      "tp": 194,
+      "fn": 39,
+      "fp": 7,
+      "tn": 185,
+      "recall": 0.8326180257510729,
+      "fpr": 0.036458333333333336,
+      "accuracy": 0.8917647058823529,
+      "balanced": 0.8980798462088697
+    },
+    "fresh": {
+      "tp": 182,
+      "fn": 37,
+      "fp": 3,
+      "tn": 287,
+      "recall": 0.8310502283105022,
+      "fpr": 0.010344827586206896,
+      "accuracy": 0.9214145383104125,
+      "balanced": 0.9103527003621477
+    },
+    "control_hits": {
+      "Windows Kits": [
+        1,
+        140
+      ],
+      "Adobe": [
+        2,
+        10
+      ],
+      "PowerShell": [
+        0,
+        140
+      ]
+    }
+  }
+}

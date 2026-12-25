@@ -128,3 +128,7 @@ python main.py
 models/ 内为 PE、候选脚本与 PDF 三模型权重及来源分类指标，非独立恶意标签准确率。额外无害 PDF 中误报 4/24；禁止依此自动删除文件。安装 reportlab 后运行 python pdf_sanity.py 可生成 pdf-check.json。训练使用 scikit-learn 1.9.1，原始样本和训练特征未上传。
 
 PDF 增强：仅训练集加入 50 份 ReportLab 链接文档。复用既有留出集仅作回归比较，不代表新的独立评测。安装 reportlab、pymupdf 后执行 python pdf_sanity.py 以及 python pdf_controls.py models/hybrid-pdf-pilot.json，分别检查 24 份原对照与 40 份另一生成器对照。后者不参与训练。模型仍需手动启用。
+
+### PE 第二轮（同一可选权重文件）
+PE 分类器改为 144 棵随机森林，阈值保持 0.5。模型标志 pe_float32 对齐 scikit-learn 输入精度。脚本、PDF 权重未改。models/pe-comparison.json 为最新 PE 对照，metrics.json 的 PE 指标属于首轮。基线为 a427db3。原始样本及数值训练集不入库。
+训练数据 949 个年度包来源 PE 与 1337 个软件对照；Git 加入训练，Office 加入验证。使用未参与选择的 219 个 2025_2 PE 和 290 个不同产品对照作新增评估。按 SHA-256 和特征向量去重，但未核实家族标签。新增抽样范围 1 KiB 至 256 KiB，不代表全部 PE。不要用模型输出自动删除文件。

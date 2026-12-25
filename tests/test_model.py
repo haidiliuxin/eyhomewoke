@@ -45,3 +45,17 @@ def test_leakage(tmp_path):
         path.write_text("path,label,split,group\na,1,train,x\na,1,test,"+group)
         with pytest.raises(ValueError, match=error):
             dataset(path)
+
+
+def test_pe_float32_compatibility():
+    from engine.pe_model import Forest
+    nodes = [[[0, 1.0, 1, 2], [-1, 0, -1, -1], [-1, 1, -1, -1]]]
+    assert Forest(nodes, 1).predict([1.00000001]) == 1
+    assert Forest(nodes, 1, float32=True).predict([1.00000001]) == 0
+
+
+def test_published_model():
+    base = Path(__file__).resolve().parents[1] / "models"
+    model = Model(base / "hybrid-pdf-pilot.json")
+    assert 0 <= model.score(fake(1)) <= 1
+    assert model.pdf is not None and model.script is not None
