@@ -12,3 +12,7 @@ dist/
 /docs/B模块_审查辅助说明.md
 /项目推进手册.md
 /B模块_*审查版.zip
+*.sqlite*
+*.db
+*.db-*
+/reports/
