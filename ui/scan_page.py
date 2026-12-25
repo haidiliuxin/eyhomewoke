@@ -6,6 +6,7 @@ from pathlib import Path
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
+    QCheckBox,
     QFileDialog,
     QHBoxLayout,
     QHeaderView,
@@ -203,6 +204,11 @@ class ScanPage(QWidget):
         self.view_results_button = make_button("查看结果 →")
         button_row.addWidget(self.start_button)
         button_row.addWidget(self.stop_button)
+        self.model_check = QCheckBox("启用机器学习（试验）")
+        self.model_check.setToolTip("PE、脚本、PDF 使用模型辅助判断；其他文件仅使用规则。")
+        self.model_check.setVisible(hasattr(self.scan_service, "model_path"))
+        self.model_check.setChecked(bool(getattr(self.scan_service, "model_default", False)))
+        button_row.addWidget(self.model_check)
         button_row.addStretch(1)
         button_row.addWidget(self.view_results_button)
         control_card.body.addLayout(button_row)
@@ -399,6 +405,7 @@ class ScanPage(QWidget):
         self.start_button.setEnabled(
             self._state == "idle" and bool(self._target_items) and self._rule_config_ok
         )
+        self.model_check.setEnabled(self._state == "idle")
         self.stop_button.setEnabled(self._state == "scanning")
         self.view_results_button.setEnabled(self._batch_id is not None)
         for button in (
@@ -421,6 +428,7 @@ class ScanPage(QWidget):
             return
         request = ScanRequest(
             targets=tuple(self.targets),
+            use_model=self.model_check.isChecked() if hasattr(self.scan_service, "model_path") else None,
             # [默认约定 D-03] 取 B 当前规则包版本；None = 使用包内全部启用规则。
             rule_config=RuleConfig(
                 package_version=self._package_info.version, enabled_rule_ids=None

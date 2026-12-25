@@ -65,11 +65,13 @@ WITH first_ok AS (
     SELECT MIN(seq) AS seq FROM results
     WHERE run_id=? AND status='ok' GROUP BY sha256
 )
-SELECT r.verdict, l.label, l.group_name, l.split,
+SELECT r.verdict, l.label, l.group_name, l.split, e.ml_state, e.evidence,
        MAX(s.source='public') AS public_hit,
-       COUNT(h.rule_id)-COUNT(s.source) AS unknown_hits
+       SUM(CASE WHEN h.rule_id IS NULL OR s.source IS NOT NULL OR
+           (e.ml_id=h.rule_id AND e.evidence IN ('model','both')) THEN 0 ELSE 1 END) AS unknown_hits
 FROM first_ok f JOIN results r ON r.seq=f.seq
 LEFT JOIN labels l ON l.sha256=r.sha256
+LEFT JOIN scan_evidence e ON e.seq=r.seq
 LEFT JOIN hits h ON h.seq=r.seq
 LEFT JOIN rule_sources s ON s.run_id=r.run_id AND s.rule_id=h.rule_id
 GROUP BY r.seq
@@ -93,7 +95,16 @@ def evaluate(db, run_id):
             counts[row["verdict"]] += row["n"]
         total_ms += row["ms"]
 
+    for source, state, n in db.conn.execute(
+        """SELECT e.evidence,e.ml_state,COUNT(*) FROM scan_evidence e
+           JOIN results r ON r.seq=e.seq WHERE r.run_id=? AND r.status='ok'
+           GROUP BY e.evidence,e.ml_state""", (run_id,)
+    ):
+        counts["evidence_"+source] += n
+        counts["ml_"+state] += n
+
     overall, baseline = Counter(), Counter()
+    scored = {key: Counter() for key in ("yara", "model", "combined")}
     groups = defaultdict(lambda: (Counter(), Counter()))
     for row in db.conn.execute(_SAMPLES, (run_id,)):
         counts["unique_ok"] += 1
@@ -107,6 +118,11 @@ def evaluate(db, run_id):
         all_cell = _cell(row["label"], row["verdict"] == "hit")
         public_cell = _cell(row["label"], row["public_hit"])
         overall[all_cell] += 1
+        # Compare only exact matched pairs: no model abstentions in any arm.
+        if row["ml_state"] == "scored":
+            for key in ("yara", "model"):
+                scored[key][_cell(row["label"], row["evidence"] in (key, "both"))] += 1
+            scored["combined"][all_cell] += 1
         baseline[public_cell] += 1
         combined, public = groups[row["group_name"]]
         combined[all_cell] += 1
@@ -115,6 +131,8 @@ def evaluate(db, run_id):
     comparable = bool(run["has_sources"]) and not counts["unknown_hits"]
     stats = {key: counts[key] for key in (
         "files", "ok", "hit", "no_hit", "error", "timeout", "cancelled", "directory_errors",
+        "evidence_both", "evidence_yara", "evidence_model", "evidence_none",
+        "ml_scored", "ml_disabled", "ml_unsupported",
         "unique_ok", "unlabeled", "development", "unknown_hits",
     )}
     stats.update(duplicates=counts["ok"] - counts["unique_ok"],
@@ -124,6 +142,7 @@ def evaluate(db, run_id):
         "run": run,
         "stats": stats,
         "all": _metrics(overall),
+        "paired": {key: _metrics(cells) for key, cells in scored.items()},
         "public": _metrics(baseline) if comparable else None,
         "groups": [
             dict(group_name=name, all=_metrics(combined),

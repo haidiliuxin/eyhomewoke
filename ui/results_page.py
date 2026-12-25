@@ -283,6 +283,8 @@ class ResultsPage(QWidget):
         grid.addWidget(add_value("sha256"), 4, 1, 1, 3)
         grid.addWidget(add_label("失败原因"), 5, 0)
         grid.addWidget(add_value("error"), 5, 1, 1, 3)
+        grid.addWidget(add_label("判定依据"), 6, 0)
+        grid.addWidget(add_value("evidence"), 6, 1, 1, 3)
         grid.setColumnStretch(1, 1)
         grid.setColumnStretch(3, 1)
 
@@ -655,7 +657,17 @@ class ResultsPage(QWidget):
 
     def _show_detail(self, result: FileResult) -> None:
         verdict = display_verdict(result.status, result.verdict)
+        evidence = {"both":"规则和模型均命中", "yara":"仅规则命中",
+                    "model":"仅模型命中，建议复核", "none":"未命中"}.get(result.evidence, "—")
+        if result.ml_score is not None and result.ml_threshold is not None:
+            evidence += (f" · {result.ml_kind} 分数 {result.ml_score:.3f}"
+                         f"（阈值 {result.ml_threshold:.3f}）")
+        elif result.ml_state == "unsupported":
+            evidence += " · 模型不适用"
+        elif result.ml_state == "disabled":
+            evidence += " · 模型未启用"
         values = {
+            "evidence": evidence,
             "batch_id": result.batch_id or "—",
             "file_id": result.file_id or "—",
             "status": enum_text(result.status),

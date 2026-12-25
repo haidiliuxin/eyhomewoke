@@ -16,17 +16,20 @@ def test_integrated_scan(qtbot, tmp_path):
     window = create_main_window(scan, rules, data)
     qtbot.addWidget(window)
     window.show()
+    window.scan_page.model_check.setChecked(True)
     target = tmp_path / "hello.txt"
-    target.write_text("hello", encoding="utf8")
+    target.write_text("function greet() { return 1; }", encoding="utf8")
     done = Event()
     listener = Mock()
     listener.on_finished.side_effect = lambda result: done.set()
-    request = ScanRequest((str(target),), RuleConfig(info.version))
+    request = ScanRequest((str(target),), RuleConfig(info.version), use_model=True)
     batch = scan.start_scan(request, listener)
     assert done.wait(15)
     result = listener.on_finished.call_args.args[0]
     assert result.status == ScanStatus.COMPLETED, result.error
     listener.on_file_result.assert_called_once()
+    item = listener.on_file_result.call_args.args[0]
+    assert item.ml_kind == "script" and 0 <= item.ml_score <= 1
     assert data.list_runs().total == 1
     data.evaluate(batch)
     data.export_report(batch, str(tmp_path / "report"))

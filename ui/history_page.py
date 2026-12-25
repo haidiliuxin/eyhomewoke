@@ -449,7 +449,7 @@ class HistoryStatsPage(QWidget):
         all_values = tuple(pct(g.accuracy) for g in groups)
         if all(value is None for value in all_values):
             return None
-        series = [ChartSeries("全部规则", all_values)]
+        series = [ChartSeries("综合判定", all_values)]
         if any(g.public_accuracy is not None for g in groups):
             series.append(
                 ChartSeries(

@@ -132,3 +132,12 @@ PDF 增强：仅训练集加入 50 份 ReportLab 链接文档。复用既有留�
 ### PE 第二轮（同一可选权重文件）
 PE 分类器改为 144 棵随机森林，阈值保持 0.5。模型标志 pe_float32 对齐 scikit-learn 输入精度。脚本、PDF 权重未改。models/pe-comparison.json 为最新 PE 对照，metrics.json 的 PE 指标属于首轮。基线为 a427db3。原始样本及数值训练集不入库。
 训练数据 949 个年度包来源 PE 与 1337 个软件对照；Git 加入训练，Office 加入验证。使用未参与选择的 219 个 2025_2 PE 和 290 个不同产品对照作新增评估。按 SHA-256 和特征向量去重，但未核实家族标签。新增抽样范围 1 KiB 至 256 KiB，不代表全部 PE。不要用模型输出自动删除文件。
+
+### 联合扫描及对照评估
+
+直接运行 python main.py，在扫描页勾选“启用机器学习（试验）”即可使用仓库自带模型，无需配置变量。若设置了 EY_PE_MODEL，将优先使用指定文件并默认选中；取消勾选后本批只扫描 YARA。不要加载不可信模型。
+
+- 仍为任一命中即提示。详情页显示判定依据和分数，分数并非恶意概率。仅模型命中需人工复核；未命中不等于安全。
+- files.csv 的 evidence 取值：both 双命中、yara 仅规则、model 仅模型、none 未命中。ml_state 区分 scored、disabled 和 unsupported。旧记录没有此信息，不推测补填。
+- summary.csv 的 evidence_* 和 ml_* 为本批成功文件计数，含重复文件。paired_yara_*、paired_model_*、paired_combined_* 为同一批已打分、有 test 标签、按 SHA-256 去重的文件分别计算的指标；yara 含公开和自编规则。未评分文件不作为模型阴性。paired_model_n 为零时不能比较。all_* 仍按全部有效测试标签计算，分母可能不同。
+- 首次运行会自动向 SQLite 添加 scan_evidence 表，无需删除原库。旧批次没有新的配对指标。保留原始报告以便复核。

@@ -45,7 +45,7 @@ def _chart(data):
     title = "合成数据演示 · 分组对比" if data["run"]["config"].get("synthetic") else "独立评估集 · 分组对比"
     groups = [dict(group_name="总体", all=data["all"], public=data["public"]), *data["groups"]]
     height = 146 + 92 * len(groups)
-    modes = [("all", "全部规则", "#086e73")]
+    modes = [("all", "综合判定", "#086e73")]
     if data["public"] is not None:
         modes.append(("public", "仅公开规则（按命中来源推算）", "#955514"))
     svg = [
@@ -96,9 +96,12 @@ def export_report(db, run_id, destination):
     paths = {key: folder / (key + ".csv") for key in ("files", "summary", "groups")}
     paths["chart"] = folder / "comparison.svg"
     fields = ("run_id", "sample_id", "name", "entry_kind", "sha256", "status", "verdict",
-              "rule_ids", "elapsed_ms", "error_code")
+              "rule_ids", "elapsed_ms", "error_code", "evidence", "ml_state", "ml_id",
+              "ml_kind", "ml_score", "ml_threshold")
     _write_csv(paths["files"], fields, _files(db, run_id))
     summary = {**data["run"], **data["stats"], **_metrics(data)}
+    for mode, metrics in data["paired"].items():
+        summary.update({f"paired_{mode}_{key}": value for key, value in metrics.items()})
     summary["config"] = json.dumps(summary["config"], ensure_ascii=False)
     _write_csv(paths["summary"], list(summary), [summary])
     grouped = (dict(group_name=g["group_name"], **_metrics(g)) for g in data["groups"])

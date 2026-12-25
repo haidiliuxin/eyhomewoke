@@ -174,6 +174,9 @@ def file_result_from_row(row: Any) -> FileResult:
         status=status,
         verdict=verdict,
         rule_ids=_extract_rule_ids(row),
+        evidence=_get(row, "evidence"), ml_state=_get(row, "ml_state"),
+        ml_kind=_get(row, "ml_kind"), ml_score=_number(_get(row, "ml_score")),
+        ml_threshold=_number(_get(row, "ml_threshold")),
         elapsed_ms=int(elapsed),
         error=str(error) if error not in (None, "") else None,
     )
@@ -465,6 +468,16 @@ class EngineScanService:
         self._jobs: dict[str, Any] = {}
         self._lock = threading.Lock()
 
+    @property
+    def model_path(self):
+        return os.getenv("EY_PE_MODEL") or str(
+            Path(__file__).resolve().parents[1] / "models" / "hybrid-pdf-pilot.json"
+        )
+
+    @property
+    def model_default(self):
+        return bool(os.getenv("EY_PE_MODEL"))
+
     def _get_scanner_cls(self):
         if self._scanner_cls is None:
             from engine import Scanner  # type: ignore[import-not-found]
@@ -501,9 +514,10 @@ class EngineScanService:
             raise ValueError("规则包编译结果为空")
         rules_version = str(getattr(info, "version", "") or expected or "")
         scanner = self._get_scanner_cls()(pack.rules)
-        if os.getenv("EY_PE_MODEL"):
+        use_model = getattr(request, "use_model", None)
+        if use_model is True or (use_model is None and self.model_default):
             from engine.pe_model import Model
-            scanner.model = Model(os.environ["EY_PE_MODEL"])
+            scanner.model = Model(self.model_path)
         run_id = str(getattr(scanner, "run_id"))
         rule_sources = _rule_sources_from_manifest(pack)
 
@@ -533,7 +547,10 @@ class EngineScanService:
             annotate = getattr(pack, "annotate_result", None)
             if callable(annotate):
                 try:
-                    annotated = annotate(row)
+                    yara_ids = [rid for rid in row.get("rule_ids", ()) if rid != row.get("ml_id")]
+                    annotated = annotate(dict(row, rule_ids=yara_ids))
+                    if row.get("ml_id"):
+                        annotated = dict(annotated, rule_ids=row["rule_ids"])
                 except Exception:
                     annotated = row
             try:

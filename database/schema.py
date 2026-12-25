@@ -32,6 +32,14 @@ CREATE TABLE IF NOT EXISTS hits (
     rule_id TEXT NOT NULL,
     PRIMARY KEY(seq, rule_id)
 );
+CREATE TABLE IF NOT EXISTS scan_evidence (
+    seq INTEGER PRIMARY KEY REFERENCES results(seq) ON DELETE CASCADE,
+    evidence TEXT NOT NULL CHECK(evidence IN ('both','model','yara','none')),
+    ml_state TEXT NOT NULL CHECK(ml_state IN ('disabled','unsupported','scored')),
+    ml_id TEXT, ml_kind TEXT, ml_score REAL, ml_threshold REAL,
+    CHECK(ml_state!='scored' OR (ml_id IS NOT NULL AND ml_score IS NOT NULL AND
+          ml_threshold IS NOT NULL AND ml_score BETWEEN 0 AND 1 AND ml_threshold BETWEEN 0 AND 1))
+);
 CREATE TABLE IF NOT EXISTS rule_sources (
     run_id TEXT NOT NULL REFERENCES runs,
     rule_id TEXT NOT NULL,

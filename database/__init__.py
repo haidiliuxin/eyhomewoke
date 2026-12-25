@@ -77,6 +77,14 @@ class Database:
             )
             if not cursor.rowcount:
                 raise ValueError("批次不存在或已结束")
+            if "evidence" in row:
+                self.conn.execute(
+                    """INSERT INTO scan_evidence
+                       (seq,evidence,ml_state,ml_id,ml_kind,ml_score,ml_threshold)
+                       VALUES (?,?,?,?,?,?,?)""",
+                    (cursor.lastrowid, row["evidence"], row["ml_state"], row.get("ml_id"),
+                     row.get("ml_kind"), row.get("ml_score"), row.get("ml_threshold")),
+                )
             self.conn.executemany(
                 "INSERT INTO hits VALUES (?,?)",
                 ((cursor.lastrowid, rule) for rule in dict.fromkeys(ids)),
@@ -136,6 +144,12 @@ class Database:
             for start in range(0, len(keys), 500):
                 chunk = keys[start:start + 500]
                 marks = ",".join("?" for _ in chunk)
+                for evidence in self.conn.execute(
+                    f"SELECT * FROM scan_evidence WHERE seq IN ({marks})", chunk
+                ):
+                    values = dict(evidence)
+                    seq = values.pop("seq")
+                    by_seq[seq].update(values)
                 for seq, rule in self.conn.execute(
                     f"SELECT seq,rule_id FROM hits WHERE seq IN ({marks}) ORDER BY seq,rule_id",
                     chunk,
@@ -154,6 +168,9 @@ def run_and_store(db, scanner, target, *, code_version, rules_version, rule_sour
                   on_result=None, on_progress=None):
     """适配 A 的 Scanner，批次和逐项回调在同一工作线程执行。"""
     config = dict(target=str(target), timeout=scanner.timeout, max_bytes=scanner.max_bytes)
+    model_id = getattr(getattr(scanner, "model", None), "id", None)
+    if isinstance(model_id, str):
+        config["model_id"] = model_id
     db.start_run(scanner.run_id, code_version=code_version, rules_version=rules_version,
                  config=config, rule_sources=rule_sources)
 

@@ -103,6 +103,11 @@ class FileResult:
     rule_ids: tuple[str, ...] = ()
     elapsed_ms: int = 0
     error: str | None = None
+    evidence: str | None = None
+    ml_state: str | None = None
+    ml_kind: str | None = None
+    ml_score: float | None = None
+    ml_threshold: float | None = None
 
     def __post_init__(self) -> None:
         # 状态约束：只有完成时才允许带判定（契约文档 2.2）。
@@ -135,6 +140,7 @@ class ScanRequest:
 
     targets: tuple[str, ...]
     rule_config: RuleConfig
+    use_model: bool | None = None
 
 
 # ---------------------------------------------------------------------------

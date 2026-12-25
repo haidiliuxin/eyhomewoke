@@ -46,7 +46,7 @@ def test_initial_load_stats_and_chart(qtbot):
     assert chart_data is not None
     assert chart_data.title == "分组准确率对比（%）"
     assert chart_data.categories == ("课程样本", "公开样本", "正常文件")
-    assert [s.name for s in chart_data.series] == ["全部规则", "公开规则推算"]
+    assert [s.name for s in chart_data.series] == ["综合判定", "公开规则推算"]
     assert chart_data.series[0].values[0] == 86.0  # C 仅做 % 显示换算
     assert page.chart_stack.currentWidget() is page.chart_view
     assert page.chart_view.chart() is not None

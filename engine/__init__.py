@@ -92,7 +92,13 @@ class Scanner:
                     raise TimeoutError
                 else:
                     ids = sorted(f"{m.namespace}:{m.rule}" for m in matches)
+                    yara_hit = bool(ids)
+                    row["ml_state"] = "unsupported" if self.model else "disabled"
                     if score is not None:
+                        row["ml_state"] = "scored"
+                        row["ml_id"] = self.model.id
+                        row["ml_kind"] = ("PE" if data.startswith(b"MZ") else
+                                          "PDF" if data.startswith(b"%PDF-") else "script")
                         row["ml_score"] = score
                         if data.startswith(b"MZ"):
                             row["pe_score"] = score
@@ -100,6 +106,9 @@ class Scanner:
                         row["ml_threshold"] = threshold
                         if score >= threshold:
                             ids.append(self.model.id)
+                    ml_hit = score is not None and score >= row["ml_threshold"]
+                    row["evidence"] = ("both" if yara_hit and ml_hit else "yara" if yara_hit
+                                       else "model" if ml_hit else "none")
                     row.update(status="ok", verdict="hit" if ids else "no_hit", rule_ids=ids)
         except (TimeoutError, yara.TimeoutError):
             row.update(status="timeout", error_code="timeout")
