@@ -141,3 +141,11 @@ PE 分类器改为 144 棵随机森林，阈值保持 0.5。模型标志 pe_floa
 - files.csv 的 evidence 取值：both 双命中、yara 仅规则、model 仅模型、none 未命中。ml_state 区分 scored、disabled 和 unsupported。旧记录没有此信息，不推测补填。
 - summary.csv 的 evidence_* 和 ml_* 为本批成功文件计数，含重复文件。paired_yara_*、paired_model_*、paired_combined_* 为同一批已打分、有 test 标签、按 SHA-256 去重的文件分别计算的指标；yara 含公开和自编规则。未评分文件不作为模型阴性。paired_model_n 为零时不能比较。all_* 仍按全部有效测试标签计算，分母可能不同。
 - 首次运行会自动向 SQLite 添加 scan_evidence 表，无需删除原库。旧批次没有新的配对指标。保留原始报告以便复核。
+
+## 行为监控（Windows，手动开启）
+
+使用 Python 3.11，更新依赖 python -m pip install -r requirements.txt，启动 python main.py。打开“行为监控”→“启动监控”，看到“监控中”后开始接收新事件。前提是系统已有 Sysmon 且当前账号可读取 Microsoft-Windows-Sysmon/Operational；不修改审计设置。离开页面仍监控，停止或退出时关闭订阅。进程双击按 ProcessGuid 筛选本进程及直接子进程创建事件，不依据 PID 猜测。仅保留最近 2000 条摘要，可手工导出当前筛选结果。导出包含进程名和 GUID，请按实验数据管理。
+
+内置 Sigma 规则校验后用 pySigma SQLite 后端编译。204 条中 148 条适配当前 Sysmon 事件映射，其他来源不加载。不读取自定义 SQL 包用于实时监控。按单事件匹配，非跨事件时序检测。命中数是事件与规则配对数量，非恶意文件数。缺字段、规则查询错误及未配置的 Sysmon 事件会影响覆盖率。不会主动执行、拦截或删除程序。文件扫描与日志告警独立，不能直接相加。
+
+离线复核：python sigma_compile.py pack.json，再用 python sigma_sysmon.py pack.json events.xml。仅使用自行编译的可信规则包及 Sysmon XML（Events 根节点），不直接读 EVTX。离线摘要不包含原始事件。测试时用无害事件，避免导出命令行或凭据。

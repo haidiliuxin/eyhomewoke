@@ -1,4 +1,4 @@
-"""主窗口：侧边导航 + 四个页面 + A 的扫描事件桥接。"""
+"""主窗口：侧边导航 + 五个页面 + A 的扫描事件桥接。"""
 from __future__ import annotations
 
 from PySide6.QtCore import Qt
@@ -15,6 +15,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from .monitor_page import MonitorPage
 from .history_page import HistoryStatsPage
 from .results_page import ResultsPage
 from .rules_page import RulesPage
@@ -29,6 +30,7 @@ class MainWindow(QMainWindow):
     PAGE_TITLES = {
         "scan": "扫描任务",
         "results": "结果查询",
+        "monitor": "行为监控",
         "rules": "规则管理",
         "history": "历史与统计",
     }
@@ -67,8 +69,10 @@ class MainWindow(QMainWindow):
         self.results_page = ResultsPage(data_service, rule_service)
         self.rules_page = RulesPage(rule_service)
         self.history_page = HistoryStatsPage(data_service)
+        self.monitor_page = MonitorPage()
         self._pages = {
             "scan": self.scan_page,
+            "monitor": self.monitor_page,
             "results": self.results_page,
             "rules": self.rules_page,
             "history": self.history_page,
@@ -140,7 +144,7 @@ class MainWindow(QMainWindow):
         side.addWidget(divider)
         footer1 = QLabel("C｜桌面界面")
         footer1.setObjectName("sidebarFooter")
-        footer2 = QLabel("PySide6 · 本机静态分析")
+        footer2 = QLabel("本机扫描与行为监控")
         footer2.setObjectName("sidebarFooter")
         side.addWidget(footer1)
         side.addWidget(footer2)
@@ -199,3 +203,13 @@ class MainWindow(QMainWindow):
     @property
     def pages(self) -> dict[str, QWidget]:
         return dict(self._pages)
+
+    def closeEvent(self, event):
+        worker = self.monitor_page.worker
+        if worker is not None and worker.isRunning():
+            self.monitor_page.halt()
+            if not worker.wait(1500):
+                event.ignore()
+                worker.finished.connect(self.close)
+                return
+        super().closeEvent(event)
