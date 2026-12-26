@@ -8,7 +8,7 @@ from engine import Scanner, load_rules
 
 
 def main():
-    if len(sys.argv) == 1 or sys.argv[1:] == ["--gui"]:
+    if len(sys.argv) == 1 or sys.argv[1:] in (["--gui"], ["--dashboard"]):
         from pathlib import Path
         from ui.app import run_ui
         from ui.real_backend import build_real_services

@@ -28,5 +28,7 @@ def run_ui(scan_service, rule_service, data_service) -> int:
     app.setFont(QFont("Microsoft YaHei UI", 10))
 
     window = create_main_window(scan_service, rule_service, data_service)
+    if "--dashboard" in sys.argv:
+        window.navigate_to("dashboard")
     window.show()
     return int(app.exec())

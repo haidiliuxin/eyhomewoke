@@ -149,3 +149,7 @@ PE 分类器改为 144 棵随机森林，阈值保持 0.5。模型标志 pe_floa
 内置 Sigma 规则校验后用 pySigma SQLite 后端编译。204 条中 148 条适配当前 Sysmon 事件映射，其他来源不加载。不读取自定义 SQL 包用于实时监控。按单事件匹配，非跨事件时序检测。命中数是事件与规则配对数量，非恶意文件数。缺字段、规则查询错误及未配置的 Sysmon 事件会影响覆盖率。不会主动执行、拦截或删除程序。文件扫描与日志告警独立，不能直接相加。
 
 离线复核：python sigma_compile.py pack.json，再用 python sigma_sysmon.py pack.json events.xml。仅使用自行编译的可信规则包及 Sysmon XML（Events 根节点），不直接读 EVTX。离线摘要不包含原始事件。测试时用无害事件，避免导出命令行或凭据。
+
+### 实验看板
+完成环境配置后，双击 Dashboard.cmd 或运行 python main.py --dashboard。教材结果为 2f24cd4 扫描引擎的固定复测快照，不是本机实时统计。可从历史页面导出 files.csv，再从看板导入，并关联单台主机上授权导出的 Sysmon XML。双击启动程序不会启动任何样本。
+动态口径：以进程创建事件的 SHA256 对应静态文件，按 ProcessGuid 或 SourceProcessGuid 关联同进程事件。没有匹配日志或没有适用规则均不进入动态分母。该口径不覆盖 DLL 加载、非独立进程文档、子进程及缺失哈希的事件。看板不推算静动态总命中率；点击导出可保存关联结果。

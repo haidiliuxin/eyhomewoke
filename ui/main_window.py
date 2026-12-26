@@ -1,4 +1,4 @@
-"""主窗口：侧边导航 + 五个页面 + A 的扫描事件桥接。"""
+"""主窗口：侧边导航 + 六个页面 + A 的扫描事件桥接。"""
 from __future__ import annotations
 
 from PySide6.QtCore import Qt
@@ -15,6 +15,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from .dashboard import Dashboard
 from .monitor_page import MonitorPage
 from .history_page import HistoryStatsPage
 from .results_page import ResultsPage
@@ -28,6 +29,7 @@ class MainWindow(QMainWindow):
     """C 的主窗口。由 ``create_main_window`` 创建，A 的 main.py 负责注入服务。"""
 
     PAGE_TITLES = {
+        "dashboard": "实验看板",
         "scan": "扫描任务",
         "results": "结果查询",
         "monitor": "行为监控",
@@ -70,7 +72,9 @@ class MainWindow(QMainWindow):
         self.rules_page = RulesPage(rule_service)
         self.history_page = HistoryStatsPage(data_service)
         self.monitor_page = MonitorPage()
+        self.dashboard = Dashboard(self.navigate_to)
         self._pages = {
+            "dashboard": self.dashboard,
             "scan": self.scan_page,
             "monitor": self.monitor_page,
             "results": self.results_page,
@@ -205,6 +209,10 @@ class MainWindow(QMainWindow):
         return dict(self._pages)
 
     def closeEvent(self, event):
+        if self.dashboard.job is not None and self.dashboard.job.isRunning():
+            self.dashboard.notice.setText("请等待日志关联完成后退出。")
+            event.ignore()
+            return
         worker = self.monitor_page.worker
         if worker is not None and worker.isRunning():
             self.monitor_page.halt()
